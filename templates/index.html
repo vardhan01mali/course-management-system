@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero mb-4 card-lite">
+  <h2 class="mb-2">Welcome to CourseApp</h2>
+  <p class="lead mb-3">A simple, modern course management system built with Flask.</p>
+  <a href="{{ url_for('signup') }}" class="btn btn-light mr-2">Get Started</a>
+  <a href="{{ url_for('login') }}" class="btn btn-outline-light">Login</a>
+</section>
+
+<section class="card-lite">
+  <h4 class="mb-3">Why CourseApp?</h4>
+  <ul class="list-unstyled mb-0">
+    <li class="mb-2">• Easy course creation and enrollment</li>
+    <li class="mb-2">• Role-based dashboards for teachers and students</li>
+    <li class="mb-2">• Simple assignment management</li>
+  </ul>
+</section>
+{% endblock %}

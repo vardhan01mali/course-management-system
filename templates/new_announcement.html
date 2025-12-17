@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">New Announcement for {{ course.title }}</h2>
+<div class="card-lite">
+  <form method="POST">
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea name="body" rows="5" class="form-control" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Post</button>
+    <a href="{{ url_for('course', course_id=course.id) }}" class="btn btn-secondary ml-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}
+
+
+

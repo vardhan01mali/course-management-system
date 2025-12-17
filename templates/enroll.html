@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Enroll in {{ course.title }}</h2>
+<div class="card-lite">
+  <p>{{ course.description }}</p>
+  <form method="POST">
+    <button type="submit" class="btn btn-success">Confirm Enrollment</button>
+    <a href="{{ url_for('course', course_id=course.id) }}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

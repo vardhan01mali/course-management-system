@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Panel</h2>
+
+<h4>All Users</h4>
+<ul class="list-group mb-4">
+  {% for user in users %}
+    <li class="list-group-item">
+      {{ user.username }} — {{ user.email }} ({{ user.role }})
+    </li>
+  {% else %}
+    <li class="list-group-item">No users.</li>
+  {% endfor %}
+</ul>
+
+<h4>All Courses</h4>
+<ul class="list-group">
+  {% for course in courses %}
+    <li class="list-group-item">
+      {{ course.title }} (by {{ course.teacher.username }})
+    </li>
+  {% else %}
+    <li class="list-group-item">No courses.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

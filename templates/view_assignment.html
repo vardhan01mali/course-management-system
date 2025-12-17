@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-2">
+  <h2 class="mb-0">{{ assignment.title }}</h2>
+  <span class="badge badge-light">Due {{ assignment.due_date.strftime('%d %b %Y') }}</span>
+  </div>
+<p class="lead">{{ assignment.description }}</p>
+
+{% if current_user.role == 'student' %}
+  {% if student_submission %}
+    <div class="alert alert-success d-flex justify-content-between align-items-center">
+      <div>
+        <strong>Submitted</strong>
+        {% if student_submission.grade %}- Grade: <span class="badge badge-info">{{ student_submission.grade }}</span>{% endif %}
+      </div>
+      <a class="btn btn-outline-success btn-sm" href="{{ url_for('static', filename='uploads/' + student_submission.file_name) }}">Download</a>
+    </div>
+  {% endif %}
+  <div class="card-lite">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Upload PDF</label>
+        <input type="file" name="file" accept=".pdf" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if current_user.role == 'teacher' %}
+  <div class="card-lite">
+    <h4 class="mb-3">Submissions</h4>
+    <div class="table-responsive">
+      <table class="table mb-0">
+        <thead>
+          <tr><th>Student ID</th><th>File</th><th>Grade</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for s in submissions %}
+          <tr>
+            <td>{{ s.student_id }}</td>
+            <td><a href="{{ url_for('static', filename='uploads/' + s.file_name) }}">Download</a></td>
+            <td>{{ s.grade or 'Not Graded' }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('grade_submission', submission_id=s.id) }}" class="form-inline">
+                <input type="text" name="grade" placeholder="A/B/C" class="form-control mr-2" style="width:100px">
+                <button type="submit" class="btn btn-outline-primary btn-sm">Assign</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

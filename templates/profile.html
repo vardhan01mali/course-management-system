@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Your Profile</h2>
+<div class="card-lite">
+  <form method="POST">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" name="full_name" value="{{ current_user.full_name or '' }}" class="form-control">
+    </div>
+    <div class="form-group">
+      <label>Roll Number</label>
+      <input type="text" name="roll_number" value="{{ current_user.roll_number or '' }}" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+  </form>
+</div>
+{% endblock %}
+
+
